@@ -1,0 +1,34 @@
+{
+	"node": "n8n-nodes-de-eu-public-tenders.deEuPublicTenders",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Data & Storage", "Sales", "Marketing"],
+	"subcategories": {
+		"Sales": ["Lead Generation"],
+		"Data & Storage": ["Open Data"]
+	},
+	"alias": [
+		"Ausschreibungen",
+		"Vergabe",
+		"oeffentlichevergabe",
+		"TED",
+		"eForms",
+		"OCDS",
+		"Public Tenders",
+		"Procurement",
+		"RFP",
+		"Apify"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://console.apify.com/settings/integrations"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://apify.com/auschreibungskoenig/de-eu-public-tenders-extractor"
+			}
+		]
+	}
+}
