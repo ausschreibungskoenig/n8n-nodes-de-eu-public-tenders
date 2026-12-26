@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-de-eu-public-tenders",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n Community Node to fetch German (oeffentlichevergabe.de CC0 1.0) & EU TED v3 public procurement tenders (Öffentliche Ausschreibungen) with eForms deadlines via Apify",
   "keywords": [
     "n8n-community-node-package",
@@ -19,7 +19,8 @@
   "license": "MIT",
   "homepage": "https://apify.com/auschreibungskoenig/de-eu-public-tenders-extractor",
   "author": {
-    "name": "auschreibungskoenig"
+    "name": "ausschreibungskoenig",
+    "email": "isi.maeder2021@gmail.com"
   },
   "repository": {
     "type": "git",
