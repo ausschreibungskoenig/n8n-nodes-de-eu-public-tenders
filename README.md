@@ -106,3 +106,27 @@ npm pack --dry-run    # Inspect exact npm package contents
 - **German Federal Procurement Portal (`oeffentlichevergabe.de`):** **CC0 1.0 Universal (Public Domain)** — Source: *Bekanntmachungsservice (`oeffentlichevergabe.de`)*.
 - **EU TED (`ted.europa.eu`):** **EU Open Data / TED Reuse** — *© European Union (`https://ted.europa.eu`)*.
 - Every returned n8n item retains its official `license` string and `noticeUrl`.
+
+---
+
+## Quick API Reference (oeffentlichevergabe.de CC0 + EU TED v3)
+
+Developers searching for **`oeffentlichevergabe.de API`**, **`eForms BT-131 deadline parser`**, or **`EU TED v3 IPv6 timeout fix`**:
+
+### Known Pitfalls Solved Automatically by This Actor
+- **Missing deadlines in OCDS:** German `ocds.zip` exports omit submission deadlines (`BT-131` / `BT-1311`). Our Actor automatically merges `eforms.zip` XML deadlines in memory (with ZIP-bomb & path-traversal protection).
+- **EU TED v3 IPv6 hang:** On some Linux/Docker hosts, `api.ted.europa.eu` stalls over IPv6 — our client enforces IPv4 (`family: 4`).
+- **Cross-source deduplication:** Removes duplicate German tenders published on both Bund and EU TED.
+- **Same-day HTTP 400:** `pubDay` must be strictly in the past (`Europe/Berlin`).
+
+### Run Directly via `curl` (Managed Apify Cloud — Zero Maintenance)
+```bash
+curl -X POST "https://api.apify.com/v2/acts/auschreibungskoenig~de-eu-public-tenders-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sources":["bund","ted"],"cpvPrefixes":["72","48"],"onlyOpen":true,"maxResults":10}'
+```
+
+### Use Inside AI Agents (Claude / Cursor / MCP)
+Connect via Apify MCP Server: `https://mcp.apify.com/?actors=auschreibungskoenig/de-eu-public-tenders-extractor`
+
+*Notice: Non-binding research assistance only — always verify deadlines directly on the official source portal.*
