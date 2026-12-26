@@ -47,7 +47,7 @@ export class DeEuPublicTenders implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
-						name: 'Get Public Tenders (Ausschreibungen abrufen)',
+						name: 'Get Public Tenders',
 						value: 'getTenders',
 						description:
 							'Fetch validated, cross-source deduplicated German & EU public tenders with eForms deadlines',
@@ -57,12 +57,12 @@ export class DeEuPublicTenders implements INodeType {
 				default: 'getTenders',
 			},
 			{
-				displayName: 'Data Sources (Datenquellen)',
+				displayName: 'Data Sources',
 				name: 'sources',
 				type: 'multiOptions',
 				options: [
 					{
-						name: 'Bund – oeffentlichevergabe.de (CC0 1.0)',
+						name: 'Bund - Oeffentlichevergabe.De (CC0 1.0)',
 						value: 'bund',
 					},
 					{
@@ -76,37 +76,37 @@ export class DeEuPublicTenders implements INodeType {
 					'Official API-key-free Open Data sources queried by the Apify Actor (cross-source duplicates are automatically removed)',
 			},
 			{
-				displayName: 'Industry / Sector Preset (Branchen-Vorauswahl)',
+				displayName: 'Industry / Sector Preset',
 				name: 'sectorPreset',
 				type: 'options',
 				options: [
 					{
-						name: 'Alle Branchen (keine CPV-Einschränkung)',
+						name: 'All Sectors (No CPV Filter)',
 						value: 'all',
 					},
 					{
-						name: 'IT, Software, Cloud & KI (CPV 72, 48)',
-						value: 'it_software',
-					},
-					{
-						name: 'Bau, Architektur & Ingenieurwesen (CPV 45, 71)',
-						value: 'construction',
-					},
-					{
-						name: 'Beratung, Recht, Audit & Sicherheit (CPV 79)',
-						value: 'consulting_security',
-					},
-					{
-						name: 'Reinigung, Facility & Entsorgung (CPV 90)',
+						name: 'Cleaning, Facility & Waste (CPV 90)',
 						value: 'cleaning_facility',
 					},
 					{
-						name: 'Medizin, Pharma & Labor (CPV 33, 85)',
-						value: 'health_medical',
+						name: 'Construction, Architecture & Engineering (CPV 45, 71)',
+						value: 'construction',
 					},
 					{
-						name: 'Eigene CPV-Präfixe eingeben (Custom)',
+						name: 'Consulting, Legal, Audit & Security (CPV 79)',
+						value: 'consulting_security',
+					},
+					{
+						name: 'Custom CPV Prefixes',
 						value: 'custom',
+					},
+					{
+						name: 'IT, Software, Cloud & AI (CPV 72, 48)',
+						value: 'it_software',
+					},
+					{
+						name: 'Medical, Pharma & Lab (CPV 33, 85)',
+						value: 'health_medical',
 					},
 				],
 				default: 'all',
@@ -114,7 +114,7 @@ export class DeEuPublicTenders implements INodeType {
 					'Select a common procurement sector preset or specify your own CPV code prefixes',
 			},
 			{
-				displayName: 'Custom CPV Prefixes (Eigene CPV-Codes)',
+				displayName: 'Custom CPV Prefixes',
 				name: 'customCpvPrefixes',
 				type: 'string',
 				displayOptions: {
@@ -128,7 +128,7 @@ export class DeEuPublicTenders implements INodeType {
 					'Comma-separated CPV code prefixes (digits only, minimum 2 digits per prefix)',
 			},
 			{
-				displayName: 'Keywords (Stichwörter)',
+				displayName: 'Keywords',
 				name: 'keywords',
 				type: 'string',
 				default: '',
@@ -163,7 +163,7 @@ export class DeEuPublicTenders implements INodeType {
 					'Optional case-insensitive filter matching city, postal code, NUTS region code, or contracting authority',
 			},
 			{
-				displayName: 'Lookback Days (Rückblick in Tagen)',
+				displayName: 'Lookback Days',
 				name: 'lookbackDays',
 				type: 'number',
 				typeOptions: {
@@ -175,7 +175,7 @@ export class DeEuPublicTenders implements INodeType {
 					'Number of past days to query from yesterday (automatically covers weekends and German holidays)',
 			},
 			{
-				displayName: 'Only Open Deadlines (Nur offene Fristen)',
+				displayName: 'Only Open Deadlines',
 				name: 'onlyOpen',
 				type: 'boolean',
 				default: true,
@@ -412,8 +412,8 @@ export class DeEuPublicTenders implements INodeType {
 					continue;
 				}
 
-				if (error instanceof NodeOperationError || error instanceof NodeApiError) {
-					throw error;
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error, { itemIndex });
 				}
 
 				throw new NodeApiError(this.getNode(), error as JsonObject, {
