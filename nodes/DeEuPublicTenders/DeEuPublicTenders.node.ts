@@ -62,7 +62,7 @@ export class DeEuPublicTenders implements INodeType {
 				type: 'multiOptions',
 				options: [
 					{
-						name: 'Bund - Public Procurement (CC0 1.0)',
+						name: 'Bund Public Procurement',
 						value: 'bund',
 					},
 					{
