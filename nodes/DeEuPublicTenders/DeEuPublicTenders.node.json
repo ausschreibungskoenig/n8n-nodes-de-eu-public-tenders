@@ -2,7 +2,7 @@
 	"node": "n8n-nodes-de-eu-public-tenders.deEuPublicTenders",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Data & Storage", "Sales", "Marketing"],
+	"categories": ["Data & Storage", "Sales", "Marketing & Content"],
 	"subcategories": {
 		"Sales": ["Lead Generation"],
 		"Data & Storage": ["Open Data"]
