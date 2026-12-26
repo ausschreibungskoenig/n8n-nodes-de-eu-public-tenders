@@ -51,7 +51,7 @@ export class DeEuPublicTenders implements INodeType {
 						value: 'getTenders',
 						description:
 							'Fetch validated, cross-source deduplicated German & EU public tenders with eForms deadlines',
-						action: 'Get German and EU public tenders',
+						action: 'Get public tenders',
 					},
 				],
 				default: 'getTenders',
@@ -62,7 +62,7 @@ export class DeEuPublicTenders implements INodeType {
 				type: 'multiOptions',
 				options: [
 					{
-						name: 'Bund - Oeffentlichevergabe.De (CC0 1.0)',
+						name: 'Bund - Public Procurement (CC0 1.0)',
 						value: 'bund',
 					},
 					{
