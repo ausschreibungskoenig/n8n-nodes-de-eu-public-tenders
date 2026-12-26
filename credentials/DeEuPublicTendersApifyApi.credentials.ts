@@ -2,13 +2,16 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
 export class DeEuPublicTendersApifyApi implements ICredentialType {
 	name = 'deEuPublicTendersApifyApi';
 
-	displayName = 'Apify API (DE & EU Public Tenders)';
+	displayName = 'DE & EU Public Tenders Apify API';
+
+	icon: Icon = 'file:../nodes/DeEuPublicTenders/deEuPublicTenders.svg';
 
 	documentationUrl = 'https://console.apify.com/settings/integrations';
 
