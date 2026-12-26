@@ -1,0 +1,189 @@
+{
+  "name": "Automated DE & EU Public Tenders Pipeline -> Google Sheets CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Automated DE & EU Public Tenders → Google Sheets CRM\n\nCollects open **German (`oeffentlichevergabe.de`, CC0 1.0)** and **EU TED v3** public tenders every day at **07:30 Europe/Berlin** and upserts them cleanly into a **Google Sheet** using the unique `id` column (no duplicates).\n\n### Quick Setup (3 Minutes)\n1. **Install Community Node:** Go to *Settings → Community Nodes* and install `n8n-nodes-de-eu-public-tenders`.\n2. **Add Apify API Token:** Open *DE & EU Public Tenders* and connect your Personal API Token from [Apify Console → Integrations](https://console.apify.com/settings/integrations).\n3. **Connect Google Sheets:** Select your spreadsheet (sheet tab `Ausschreibungen`) and replace `REPLACE_WITH_YOUR_GOOGLE_SHEET_ID`.\n4. **Header Row Columns:** `id`, `source`, `title`, `buyerName`, `cpvCodes`, `region`, `publicationDate`, `submissionDeadline`, `deadlineType`, `estimatedValue`, `currency`, `noticeUrl`, `primaryDocumentUrl`, `license`, `status`.\n\n### Pricing & Data Notice\nUses the `auschreibungskoenig/de-eu-public-tenders-extractor` Apify Actor (**$0.005/validated record**, **$0** on empty runs or errors). Official public data sources: `oeffentlichevergabe.de` (CC0 1.0) & EU TED (`© European Union`).",
+        "height": 420,
+        "width": 520,
+        "color": 4
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000101",
+      "name": "Setup & Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-360, 120]
+    },
+    {
+      "parameters": {
+        "content": "### Step 1: Daily Sync & Deduplication\nFetches up to 50 open, validated tenders from the last 2 days with table-ready flattened fields (`flattenForTables: true`).",
+        "height": 160,
+        "width": 440,
+        "color": 5
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000102",
+      "name": "Step 1 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [220, 100]
+    },
+    {
+      "parameters": {
+        "content": "### Step 2: Upsert into CRM Sheet\nUses `appendOrUpdate` matching on `id` so existing tenders are updated without creating duplicate rows and new entries start with `status = Neu`.",
+        "height": 160,
+        "width": 320,
+        "color": 6
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000103",
+      "name": "Step 2 Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [720, 100]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000001",
+      "name": "Daily 07:30 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "getTenders",
+        "sources": ["bund", "ted"],
+        "sectorPreset": "all",
+        "keywords": "",
+        "keywordMode": "any",
+        "region": "",
+        "lookbackDays": 2,
+        "onlyOpen": true,
+        "maxResults": 50,
+        "additionalOptions": {
+          "memoryMbytes": 256,
+          "timeoutSecs": 120,
+          "flattenForTables": true,
+          "onlyActiveTenders": true,
+          "enrichDeadlinesFromEforms": true
+        }
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000002",
+      "name": "DE & EU Public Tenders",
+      "type": "n8n-nodes-de-eu-public-tenders.deEuPublicTenders",
+      "typeVersion": 1,
+      "position": [480, 300],
+      "credentials": {
+        "deEuPublicTendersApifyApi": {
+          "id": "REPLACE_WITH_YOUR_APIFY_CREDENTIAL_ID",
+          "name": "Apify API (DE & EU Public Tenders)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Ausschreibungen",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "source": "={{ $json.source }}",
+            "title": "={{ $json.title }}",
+            "buyerName": "={{ $json.buyerName }}",
+            "cpvCodes": "={{ $json.cpvCodesText }}",
+            "region": "={{ $json.region }}",
+            "publicationDate": "={{ $json.publicationDate }}",
+            "submissionDeadline": "={{ $json.submissionDeadline }}",
+            "deadlineType": "={{ $json.deadlineType }}",
+            "estimatedValue": "={{ $json.estimatedValue }}",
+            "currency": "={{ $json.currency }}",
+            "noticeUrl": "={{ $json.noticeUrl }}",
+            "primaryDocumentUrl": "={{ $json.primaryDocumentUrl }}",
+            "license": "={{ $json.license }}",
+            "status": "Neu"
+          },
+          "matchingColumns": ["id"],
+          "schema": [
+            { "id": "id", "displayName": "id", "required": true, "defaultMatch": true, "canBeUsedToMatch": true, "type": "string" },
+            { "id": "source", "displayName": "source", "required": false, "type": "string" },
+            { "id": "title", "displayName": "title", "required": false, "type": "string" },
+            { "id": "buyerName", "displayName": "buyerName", "required": false, "type": "string" },
+            { "id": "cpvCodes", "displayName": "cpvCodes", "required": false, "type": "string" },
+            { "id": "region", "displayName": "region", "required": false, "type": "string" },
+            { "id": "publicationDate", "displayName": "publicationDate", "required": false, "type": "string" },
+            { "id": "submissionDeadline", "displayName": "submissionDeadline", "required": false, "type": "string" },
+            { "id": "deadlineType", "displayName": "deadlineType", "required": false, "type": "string" },
+            { "id": "estimatedValue", "displayName": "estimatedValue", "required": false, "type": "number" },
+            { "id": "currency", "displayName": "currency", "required": false, "type": "string" },
+            { "id": "noticeUrl", "displayName": "noticeUrl", "required": false, "type": "string" },
+            { "id": "primaryDocumentUrl", "displayName": "primaryDocumentUrl", "required": false, "type": "string" },
+            { "id": "license", "displayName": "license", "required": false, "type": "string" },
+            { "id": "status", "displayName": "status", "required": false, "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-2002-4000-8000-000000000003",
+      "name": "Upsert into Google Sheets CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily 07:30 Trigger": {
+      "main": [
+        [
+          {
+            "node": "DE & EU Public Tenders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DE & EU Public Tenders": {
+      "main": [
+        [
+          {
+            "node": "Upsert into Google Sheets CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Berlin"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "Germany" },
+    { "name": "Google Sheets" },
+    { "name": "CRM" }
+  ]
+}
