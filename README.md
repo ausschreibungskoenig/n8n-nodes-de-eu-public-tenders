@@ -2,7 +2,7 @@
 
 Official **n8n Community Node** for fetching live **German Public Tenders (Öffentliche Ausschreibungen)** from **`oeffentlichevergabe.de` (CC0 1.0)** and **EU TED v3 (Germany)** directly inside your n8n workflows — with real **eForms submission deadlines (`BT-131` / `BT-1311`)**, industry CPV presets, cross-source deduplication, and **AI Agent Tool support (`usableAsTool: true`)**.
 
-Powered by the HTTP-first Apify Actor: **[German & EU Public Tenders Extractor (`auschreibungskoenig/de-eu-public-tenders-extractor`)](https://apify.com/auschreibungskoenig/de-eu-public-tenders-extractor)**.
+Powered by the HTTP-first Apify Actor: **[German & EU Public Tenders Extractor (`ausschreibungskoenig/de-eu-public-tenders-extractor`)](https://apify.com/ausschreibungskoenig/de-eu-public-tenders-extractor)**.
 
 ---
 
@@ -45,7 +45,7 @@ npm install n8n-nodes-de-eu-public-tenders
 
 ## Credentials Setup (Takes 30 Seconds)
 
-1. Create or open your [Apify account](https://apify.com/auschreibungskoenig/de-eu-public-tenders-extractor) (includes free monthly credits to test).
+1. Create or open your [Apify account](https://apify.com/ausschreibungskoenig/de-eu-public-tenders-extractor) (includes free monthly credits to test).
 2. Copy your **Personal API Token** from **[Apify Console → Settings → API & Integrations](https://console.apify.com/settings/integrations)**.
 3. In n8n, create a new credential of type **Apify API (DE & EU Public Tenders)**, paste your token, and click **Test** (verifies against `GET https://api.apify.com/v2/users/me`).
 
@@ -121,12 +121,12 @@ Developers searching for **`oeffentlichevergabe.de API`**, **`eForms BT-131 dead
 
 ### Run Directly via `curl` (Managed Apify Cloud — Zero Maintenance)
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/auschreibungskoenig~de-eu-public-tenders-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/ausschreibungskoenig~de-eu-public-tenders-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"sources":["bund","ted"],"cpvPrefixes":["72","48"],"onlyOpen":true,"maxResults":10}'
 ```
 
 ### Use Inside AI Agents (Claude / Cursor / MCP)
-Connect via Apify MCP Server: `https://mcp.apify.com/?actors=auschreibungskoenig/de-eu-public-tenders-extractor`
+Connect via Apify MCP Server: `https://mcp.apify.com/?actors=ausschreibungskoenig/de-eu-public-tenders-extractor`
 
 *Notice: Non-binding research assistance only — always verify deadlines directly on the official source portal.*
