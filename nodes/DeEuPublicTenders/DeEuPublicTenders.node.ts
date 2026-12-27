@@ -207,7 +207,7 @@ export class DeEuPublicTenders implements INodeType {
 						type: 'string',
 						default: DEFAULT_ACTOR_ID,
 						description:
-							'Override the Apify Actor ID or username~actor-name (defaults to the official auschreibungskoenig~de-eu-public-tenders-extractor)',
+							'Override the Apify Actor ID or username~actor-name (defaults to the official ausschreibungskoenig~de-eu-public-tenders-extractor)',
 					},
 					{
 						displayName: 'Enrich Deadlines From eForms XML',
