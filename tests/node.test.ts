@@ -134,12 +134,12 @@ describe('Helpers: Branchen-Presets, Payload-Bau & URL-Generierung', () => {
 	it('normalisiert Actor-IDs (/ -> ~) und baut korrekte run-sync-get-dataset-items URL', () => {
 		expect(normalizeActorIdForUrl()).toBe(DEFAULT_ACTOR_ID);
 		expect(
-			normalizeActorIdForUrl('auschreibungskoenig/de-eu-public-tenders-extractor'),
-		).toBe('auschreibungskoenig~de-eu-public-tenders-extractor');
+			normalizeActorIdForUrl('ausschreibungskoenig/de-eu-public-tenders-extractor'),
+		).toBe('ausschreibungskoenig~de-eu-public-tenders-extractor');
 
 		const url = buildApifySyncRunUrl({ timeoutSecs: 90, memoryMbytes: 256 });
 		expect(url).toContain(
-			'https://api.apify.com/v2/acts/auschreibungskoenig~de-eu-public-tenders-extractor/run-sync-get-dataset-items?',
+			'https://api.apify.com/v2/acts/ausschreibungskoenig~de-eu-public-tenders-extractor/run-sync-get-dataset-items?',
 		);
 		expect(url).toContain('timeout=90');
 		expect(url).toContain('memory=256');
