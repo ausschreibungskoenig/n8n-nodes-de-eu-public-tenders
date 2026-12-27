@@ -16,7 +16,7 @@
     },
     {
       "parameters": {
-        "content": "### Stage 1: Fetch & Stateful Deduplication\nTriggers Mon-Fri at 08:00 (`Europe/Berlin`) or manually. Pulls open tenders and filters out IDs already seen in previous runs via `$getWorkflowStaticData('global')` (rolling 500-ID cap).",
+        "content": "### Stage 1: Fetch & Stateful Deduplication\nTriggers Mon-Fri at 08:00 (`Europe/Berlin`). Pulls open tenders and filters out IDs already seen in previous runs via `$getWorkflowStaticData('global')` (rolling 500-ID cap).\n\n*Note for testers:* In n8n manual test mode, `staticData` is only persisted during active production executions.",
         "height": 170,
         "width": 560,
         "color": 5
