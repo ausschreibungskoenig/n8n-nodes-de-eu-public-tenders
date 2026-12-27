@@ -66,7 +66,7 @@ export class DeEuPublicTenders implements INodeType {
 						value: 'bund',
 					},
 					{
-						name: 'EU TED v3 – Germany (EU Open Data)',
+						name: 'EU TED Germany (Open Data)',
 						value: 'ted',
 					},
 				],
