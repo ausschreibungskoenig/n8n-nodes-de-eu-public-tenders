@@ -1,6 +1,6 @@
 import type { IDataObject } from 'n8n-workflow';
 
-export const DEFAULT_ACTOR_ID = 'auschreibungskoenig~de-eu-public-tenders-extractor';
+export const DEFAULT_ACTOR_ID = 'ausschreibungskoenig~de-eu-public-tenders-extractor';
 export const APIFY_API_BASE_URL = 'https://api.apify.com/v2';
 
 export type TenderSourceOption = 'bund' | 'ted';
